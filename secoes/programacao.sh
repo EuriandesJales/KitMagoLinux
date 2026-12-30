@@ -3,13 +3,14 @@
 # shellcheck shell=bash
 # shellcheck disable=SC2034
 secao_programacao_titulo='Programação'
-secao_programacao_resumo='VS Code, GitHub CLI, Wireshark e Docker'
+secao_programacao_resumo='VS Code, GitHub CLI, Wireshark, Docker e voz'
 secao_programacao_itens() {
     cat <<'EOF'
 vscode|VS Code
 gh|GitHub CLI (gh)
 wireshark|Wireshark, com captura de rede sem root
 docker|Docker e Compose
+voz|Piper: texto em voz, em português e sem internet
 EOF
     [ "$OPT_DOCKER_GROUP" -eq 0 ] || echo 'docker_grupo|Seu usuário no grupo docker (equivale a root)'
 }
@@ -77,3 +78,20 @@ item_docker() {
 
 item_docker_grupo_ok() { grupo_tem docker; }
 item_docker_grupo() { grupo_entra docker; }
+
+# O comando usado é o piper-tts: "piper" também é o nome de um programa de configurar mouses.
+# O pw-play, do PipeWire, toca o áudio. O motor de fonemas já vem dentro do Piper.
+_pasta_das_vozes() { echo "$HOME/.local/share/piper"; }
+item_voz_ok() {
+    local voz
+    voz="$(_pasta_das_vozes)/$PIPER_VOZ.onnx"
+    tem piper-tts && tem pw-play && [ -s "$voz" ] && [ -s "$voz.json" ]
+}
+item_voz() {
+    local voz
+    voz="$(_pasta_das_vozes)/$PIPER_VOZ.onnx"
+    tem pw-play || instala pw-play || return 1
+    tem piper-tts || _ferramenta_python piper-tts "$PIPER_VERSION" "$PIPER_PYTHON" || return 1
+    [ -s "$voz.json" ] || fetch_verified "$PIPER_VOZ_URL/$PIPER_VOZ.onnx.json" "$PIPER_VOZ_JSON_SHA256" "$voz.json" || return 1
+    [ -s "$voz" ] || fetch_verified "$PIPER_VOZ_URL/$PIPER_VOZ.onnx" "$PIPER_VOZ_SHA256" "$voz"
+}

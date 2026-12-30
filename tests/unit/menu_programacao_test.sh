@@ -150,3 +150,38 @@ test_wireshark_only_group_can_capture() {
     assert_contains "$(chamadas)" 'chgrp wireshark'
     assert_contains "$(chamadas)" 'chmod 750'
 }
+
+_voz() {
+    . "$RAIZ/secoes/base.sh"
+    . "$RAIZ/secoes/programacao.sh"
+    . "$RAIZ/lib/versoes.env"
+    tem() { [ -e "$HOME/tem/$1" ]; }
+    mkdir -p "$HOME/tem"
+    instala() { echo "instala $*" >>"$CHAMADAS"; touch "$HOME/tem/$1"; }
+    _ferramenta_python() { echo "uv $*" >>"$CHAMADAS"; touch "$HOME/tem/$1"; }
+    fetch_verified() { echo "baixa $*" >>"$CHAMADAS"; mkdir -p "$(dirname "$3")" && echo x >"$3"; }
+}
+test_voice_installs_once() {
+    _voz
+    assert_contains "$(secao_programacao_itens)" 'voz|'
+    assert_status 1 item_voz_ok
+    item_voz && item_voz_ok || _falha "status $?" "$(chamadas)"
+    assert_contains "$(chamadas)" "uv piper-tts $PIPER_VERSION $PIPER_PYTHON"
+    assert_contains "$(chamadas)" "$PIPER_VOZ_SHA256 $HOME/.local/share/piper/$PIPER_VOZ.onnx"
+    assert_contains "$(chamadas)" "$PIPER_VOZ_JSON_SHA256"
+    : >"$CHAMADAS"
+    item_voz
+    assert_eq "" "$(chamadas)"
+}
+test_voice_download_failure_is_reported() {
+    _voz
+    fetch_verified() { return 1; }
+    assert_status 1 item_voz
+    assert_status 1 item_voz_ok
+}
+test_mouse_program_named_piper_is_not_the_voice() {
+    _voz
+    touch "$HOME/tem/piper" "$HOME/tem/pw-play"
+    item_voz
+    assert_contains "$(chamadas)" 'uv piper-tts'
+}

@@ -9,6 +9,7 @@ pkg_nome() {
         codecs) echo ffmpeg gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly ;;
         ubuntu-drivers) echo ubuntu-drivers-common ;;
         python) echo python3 ;;
+        pw-play) echo pipewire-bin ;;
         wireshark) echo wireshark libcap2-bin ;;
         docker) echo docker.io docker-compose-v2 docker-buildx ;;
         qemu) echo qemu-system-x86 qemu-utils ;;

@@ -31,7 +31,7 @@ O código de saída é diferente de zero se algo falhou.
 | Seção | Nome em `--secoes` | Itens |
 | --- | --- | --- |
 | Sistema base | `base` | git, curl, wget, compiladores, Flatpak/Flathub, zsh, tmux, micro, alacritty, fastfetch, uv, tldr, ipython |
-| Programação | `programacao` | VS Code, Wireshark, Docker e Compose |
+| Programação | `programacao` | VS Code, Wireshark, Docker e Compose. Desde 30/12/2026, também o Piper, com voz em português |
 | Aplicativos | `aplicativos` | Chrome, Telegram, Discord, Spotify, VLC, ZapZap, Flatseal |
 | Jogos | `jogos` | Steam, Heroic, Lutris, ProtonUp-Qt, Hydra, Wine, winetricks, bibliotecas 32 bits |
 | KVM/QEMU | `kvm` | QEMU, libvirt, virt-manager, UEFI, TPM, rede padrão, grupo `libvirt` |

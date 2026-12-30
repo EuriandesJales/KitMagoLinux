@@ -9,6 +9,7 @@ pkg_nome() {
         compiladores) echo gcc gcc-c++ make ;;
         python) echo python3 ;;
         gpg) echo gpg2 ;;
+        pw-play) echo pipewire-tools ;;
         codecs) echo ffmpeg gstreamer-plugins-libav ;;
         micro) echo 'micro-editor|micro' ;;
         wireshark) echo wireshark 'wireshark-ui-qt|wireshark-qt' libcap-progs ;;

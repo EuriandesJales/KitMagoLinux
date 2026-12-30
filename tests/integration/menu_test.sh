@@ -85,7 +85,7 @@ test_all_package_names_exist() {
         done; done; exit ${r:-0}' || _falha "nome de pacote errado"
 }
 
-so_itens() { como_ana ". repo/bootstrap.sh; confere_maquina && le_opcoes --secoes=jogos --yes && carrega_secoes || exit 1
+so_itens() { como_ana "PATH=\$HOME/.local/bin:\$PATH; . repo/bootstrap.sh; confere_maquina && le_opcoes --secoes=jogos --yes && carrega_secoes || exit 1
     DEVBOX_LOG=/tmp/itens.log; : >/tmp/itens.log
     for i in $*; do roda_item \$i \$i; done; printf '%s\n' \"\${AVISOS[@]}\"
     [ -z \"\$PASSOS_FALHOS\" ] || { tail -n 30 /tmp/itens.log; exit 1; }"; }
@@ -187,7 +187,15 @@ test_driver_choice_by_card() {
     fi
 }
 
+# A voz inteira, do pacote ao áudio. Num computador novo, o Python que o uv escolhe pode não servir para o Piper.
+test_voice_speaks() {
+    so_itens voz || _falha "status $?"
+    como_ana 'command -v pw-play && . repo/lib/versoes.env &&
+        [ "$(echo "Olá, mundo." | .local/bin/piper-tts -m ".local/share/piper/$PIPER_VOZ.onnx" --output-raw | wc -c)" -gt 20000 ]' ||
+        _falha "sem voz"
+}
+
 executa test_prepara test_cancel_changes_nothing test_base_installs test_second_run_changes_nothing \
     test_all_flatpak_ids_exist test_all_package_names_exist test_libs32_install test_hydra_installs \
     test_qemu_has_desktop_devices test_wireshark_captures_without_root test_controllers_rule_installs \
-    test_vscode_comes_from_microsoft test_codecs_open_common_video test_driver_choice_by_card
+    test_vscode_comes_from_microsoft test_voice_speaks test_codecs_open_common_video test_driver_choice_by_card

@@ -17,7 +17,7 @@
 # Usado nos testes: toda distro precisa conhecer todos estes nomes.
 # shellcheck disable=SC2034
 PACOTES_GENERICOS='whiptail git gh curl wget gpg compiladores python flatpak zsh tmux micro alacritty fastfetch
-    wireshark docker podman distrobox qemu libvirt virt-manager uefi tpm 7zip virtualbox libs32 wine winetricks steam-devices codecs'
+    wireshark docker podman distrobox qemu libvirt virt-manager uefi tpm 7zip virtualbox libs32 wine winetricks steam-devices codecs pw-play'
 
 LISTA_ATUALIZADA=0
 LISTA_FALHOU=0

@@ -10,6 +10,7 @@ pkg_nome() {
         whiptail) echo libnewt ;;
         gh) echo github-cli ;;
         gpg) echo gnupg ;;
+        pw-play) echo pipewire-audio ;;
         codecs) echo ffmpeg gst-libav gst-plugins-good gst-plugins-bad gst-plugins-ugly ;;
         compiladores) echo base-devel ;;
         wireshark) echo wireshark-qt libcap ;;

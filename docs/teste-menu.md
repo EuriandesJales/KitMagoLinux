@@ -1,6 +1,6 @@
 # Roteiro de teste do menu em computador real
 
-O CI instala em containers a seção `base`, o VS Code, os codecs, as bibliotecas de 32 bits, o Hydra e a
+O CI instala em containers a seção `base`, o VS Code, o Piper com a voz, os codecs, as bibliotecas de 32 bits, o Hydra e a
 permissão dos controles, e confere qual driver da NVIDIA seria escolhido para três placas. No Ubuntu, também
 liga uma máquina virtual com KVM, cria o container do devbox e desfaz os dois. Este roteiro cobre o resto.
 Faça uma vez em cada família: openSUSE, Ubuntu ou Pop!\_OS, e Arch ou CachyOS.
@@ -25,6 +25,8 @@ Timeshift estiver configurado.
    `~/.var/app/com.valvesoftware.Steam/.local/share/Steam/logs/console_log.txt` não pode ter
    "Couldn't open /dev/uinput".
 8. Um vídeo H.264 ou H.265 abre num programa da distribuição, como o Firefox.
+   O Piper fala sem internet:
+   `echo 'Olá.' | piper-tts -m ~/.local/share/piper/pt_BR-faber-medium.onnx --output-raw | pw-play --raw --rate 22050 --channels 1 --format s16 -`
 
 ## Com placa NVIDIA
 

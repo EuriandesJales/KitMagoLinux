@@ -31,7 +31,7 @@ dela, a não ser o `whiptail`, que desenha o menu.
 | --- | --- |
 | `base` | git, curl, wget, compiladores, Flatpak com Flathub, zsh, tmux, micro, Alacritty, fastfetch, uv, tldr e ipython |
 | `video` | Driver da NVIDIA, se houver uma placa dela, e codecs de vídeo e áudio |
-| `programacao` | VS Code, GitHub CLI, Wireshark com captura de rede sem root e Docker com Compose |
+| `programacao` | VS Code, GitHub CLI, Wireshark com captura de rede sem root, Docker com Compose e [Piper](https://github.com/OHF-Voice/piper1-gpl), que transforma texto em voz sem internet |
 | `aplicativos` | Chrome, Brave, Telegram, Discord, ZapZap, Spotify, VLC, OBS Studio, LibreOffice, Obsidian, Transmission e Flatseal |
 | `jogos` | Steam, permissão para os controles, Heroic, Lutris, ProtonUp-Qt, bibliotecas de 32 bits, Wine, winetricks e Hydra (menos no openSUSE) |
 | `kvm` | QEMU, libvirt, virt-manager, UEFI, TPM, rede padrão e grupo `libvirt` |
@@ -108,6 +108,7 @@ dele e saem à parte. Os comandos com mais de uma opção estão na ordem openSU
 | Um pacote | `sudo zypper remove --clean-deps NOME`, `sudo apt purge --autoremove NOME` ou `sudo pacman -Rns NOME` |
 | Um aplicativo em Flatpak | `flatpak uninstall --user --delete-data ID`. Os IDs estão em `flatpak list --user --app` |
 | tldr e ipython | `uv tool uninstall tldr ipython` |
+| Piper e a voz | `uv tool uninstall piper-tts` e `rm -r ~/.local/share/piper` |
 | uv | `rm -r ~/.local/bin/uv ~/.local/bin/uvx ~/.local/share/uv ~/.cache/uv` |
 | Um grupo | `sudo gpasswd -d "$USER" libvirt`. O mesmo vale para `wireshark`, `vboxusers` e `docker` |
 | Docker ligado com o sistema | `sudo systemctl disable --now docker.service docker.socket` |

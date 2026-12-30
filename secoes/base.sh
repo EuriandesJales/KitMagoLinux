@@ -57,13 +57,13 @@ item_uv() {
 _avisa_path() {
     case ":${PATH_ORIGINAL:-}:" in
         *":$HOME/.local/bin:"*) ;;
-        *) anota "Abra um novo terminal. Se uv, tldr ou ipython não aparecerem, ponha ~/.local/bin no PATH." ;;
+        *) anota "Abra um novo terminal. Se uv, tldr, ipython ou piper-tts não aparecerem, ponha ~/.local/bin no PATH." ;;
     esac
 }
 
-# _ferramenta_python PACOTE VERSAO
+# _ferramenta_python PACOTE VERSAO [PYTHON]
 _ferramenta_python() {
-    { item_uv_ok || item_uv; } && roda uv tool install "$1==$2" && _avisa_path
+    { item_uv_ok || item_uv; } && roda uv tool install ${3:+--python "$3"} "$1==$2" && _avisa_path
 }
 item_tldr_ok() { tem tldr; }
 item_tldr() { _ferramenta_python tldr "$TLDR_VERSION"; }
